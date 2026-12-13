@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tasks</title>
+</head>
+<body>
+    <h1>Welcome, {{ user.username }}!</h1>
+    <form method="POST" action="/logout/">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+    <form>
+
+    </form>
+    <h2>Your tasks</h2>
+    <form method="GET" action="{% url 'main' %}">
+        <input type="text" name="search" value="{{ search }}"
+            placeholder="Search tasks">
+        <button type="submit">Search</button>
+    </form>
+    <ul>
+        {% for task in tasks %}
+            <li>
+            <a href="{% url 'task' task.id %}">
+                {{ task.content }}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
